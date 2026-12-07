@@ -15,7 +15,7 @@ window.PROJECTS = [
     links: {
       code: "https://github.com/harshilmayurpatel/ask-my-ai"
     },
-    stats: [["22/22", "retrieval checks"], ["2", "AI endpoints"], ["$0", "to run"]],
+    stats: [["23/23", "retrieval checks"], ["2", "AI endpoints"], ["$0", "to run"]],
     caseStudy: {
       problem: "Recruiters skim a portfolio in under a minute and leave with questions the page doesn't answer. Separately, the site's voice mic only understood exact keyword commands.",
       built: "A retrieval-augmented generation (RAG) service with two endpoints: /chat streams grounded answers about my background, and /intent maps spoken sentences like \"can you make it darker\" to site actions.",
@@ -26,7 +26,7 @@ window.PROJECTS = [
         "Safeguards: CORS limited to this site, per-visitor rate limits, length caps, a prompt-injection guard, and an offline fallback that returns the best-matching facts."
       ],
       results: [
-        "22 of 22 retrieval test questions find the right section of my notes.",
+        "23 of 23 retrieval test questions find the right section of my notes.",
         "The intent model can only choose from a fixed list of site actions, validated on the server.",
         "Runs entirely on free tiers: local embeddings, Groq's free API, and Render's free web service."
       ],
@@ -189,7 +189,7 @@ window.PROJECTS = [
       role: "Solo project: game, level design, solver and hint system."
     },
     shots: [
-      { src: "img/sokoban/title.webp", alt: "Sokoban title screen: pixel-art logo, AI puzzle solver subtitle and Press Start button", caption: "Title screen of the browser game" }
+      { src: "img/sokoban/title.webp", w: 768, h: 630, alt: "Sokoban title screen: pixel-art logo, AI puzzle solver subtitle and Press Start button", caption: "Title screen of the browser game" }
     ]
   },
   {
@@ -271,7 +271,7 @@ window.PROJECTS = [
       role: "Solo project: design and development."
     },
     shots: [
-      { src: "img/portfolio/home-dark.webp", alt: "Portfolio home page in dark mode with the pipeline rail, name, photo and assistant buttons", caption: "Home page in dark mode" }
+      { src: "img/portfolio/home-dark.webp", w: 1200, h: 750, alt: "Portfolio home page in dark mode with the pipeline rail, name, photo and assistant buttons", caption: "Home page in dark mode" }
     ]
   }
 ];

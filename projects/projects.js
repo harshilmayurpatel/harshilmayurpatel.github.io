@@ -365,7 +365,8 @@
 
     var shots = (p.shots || []).length
       ? '<div class="pj-shots">' + p.shots.map(function (s) {
-          return '<figure><img src="' + esc(s.src) + '" alt="' + esc(s.alt || p.title) + '" decoding="async" />' +
+          return '<figure><img src="' + esc(s.src) + '" alt="' + esc(s.alt || p.title) + '"' +
+            (s.w && s.h ? ' width="' + s.w + '" height="' + s.h + '"' : "") + ' loading="lazy" decoding="async" />' +
             (s.caption ? "<figcaption>" + esc(s.caption) + "</figcaption>" : "") + "</figure>";
         }).join("") + "</div>"
       : '<div class="pj-hero-visual">' + (PREVIEW[p.preview] || "") + "</div>";
