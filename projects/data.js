@@ -122,7 +122,7 @@ window.PROJECTS = [
       results: [
         "Modular automation cut redundancy by over 80%.",
         "The full pipeline runs in under 30 seconds.",
-        "The work was presented at ICERI as \"Web Scraping and Data Analysis using BeautifulSoup\"."
+        "The work was accepted for presentation at ICERI as \"Web Scraping and Data Analysis using BeautifulSoup\"."
       ],
       role: "Collaborative project: scraping pipeline, data processing and visualizations."
     },
