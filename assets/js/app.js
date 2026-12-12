@@ -463,8 +463,9 @@
   }
 
   /* ---------- Stack: skill filter ---------- */
-  var filterBtns = document.querySelectorAll(".filter-btn");
+  // Home page only: the projects page has its own .filter-btn buttons (projects.js)
   var skillGrid = document.querySelector(".skill-grid");
+  var filterBtns = skillGrid ? document.querySelectorAll(".filter-btn") : [];
   Array.prototype.forEach.call(filterBtns, function (btn) {
     btn.setAttribute("data-haptic-own", "");
     btn.addEventListener("click", function () {
