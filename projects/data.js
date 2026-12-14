@@ -99,7 +99,7 @@ window.PROJECTS = [
   },
   {
     slug: "nba-analysis",
-    title: "NBA 2024–25 Data Scraping & Statistical Analysis",
+    title: "NBA Data Scraping & Statistical Analysis",
     tagline: "An automated pipeline that scrapes real-time NBA statistics and turns them into 18+ visualizations of performance trends.",
     category: "data",
     tags: ["Python", "BeautifulSoup", "Pandas", "Matplotlib", "Seaborn", "Streamlit"],
@@ -122,7 +122,7 @@ window.PROJECTS = [
       results: [
         "Modular automation cut redundancy by over 80%.",
         "The full pipeline runs in under 30 seconds.",
-        "The work was accepted for presentation at ICERI as \"Web Scraping and Data Analysis using BeautifulSoup\"."
+        "The work is part of a paper published in the ICERI2025 Proceedings: \"Building Data Pipelines Using Python: A Hands-On Journey in Web Scraping, Analysis, and Visualization\"."
       ],
       role: "Collaborative project: scraping pipeline, data processing and visualizations."
     },

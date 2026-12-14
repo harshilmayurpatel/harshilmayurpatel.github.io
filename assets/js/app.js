@@ -176,6 +176,7 @@
     ".timeline-item",
     ".project-card",
     ".mini-card",
+    ".paper-card",
     ".skill-card",
     ".deploy-card",
     ".cert-block",
@@ -482,6 +483,39 @@
       });
     });
   });
+
+  /* ---------- Research: preview a paper in a PDF reader ----------
+     Desktop: the PDF opens in a dialog. Phones and browsers without a
+     built-in PDF viewer: the link's own target="_blank" opens it in a tab. */
+  var paperDialog = document.getElementById("paperDialog");
+  if (paperDialog && paperDialog.showModal) {
+    var paperFrame = document.getElementById("paperFrame");
+    var paperTitle = document.getElementById("paperDialogTitle");
+    var paperOpen = document.getElementById("paperDialogOpen");
+    var paperLast = null;
+    var canEmbedPdf = function () {
+      var small = window.matchMedia && matchMedia("(max-width: 760px), (pointer: coarse)").matches;
+      return !small && navigator.pdfViewerEnabled !== false;
+    };
+    Array.prototype.forEach.call(document.querySelectorAll("[data-paper-preview]"), function (link) {
+      link.addEventListener("click", function (e) {
+        if (!canEmbedPdf() || e.metaKey || e.ctrlKey || e.shiftKey) return; // new tab instead
+        e.preventDefault();
+        paperLast = link;
+        var url = link.getAttribute("href");
+        paperTitle.textContent = link.getAttribute("data-title") || "Paper";
+        paperOpen.setAttribute("href", url);
+        if (paperFrame.getAttribute("src") !== url + "#view=FitH") paperFrame.setAttribute("src", url + "#view=FitH");
+        paperDialog.showModal();
+        document.getElementById("paperDialogClose").focus();
+      });
+    });
+    var closePaper = function () { if (paperDialog.open) paperDialog.close(); };
+    document.getElementById("paperDialogClose").addEventListener("click", closePaper);
+    // Click on the dark backdrop closes it too
+    paperDialog.addEventListener("click", function (e) { if (e.target === paperDialog) closePaper(); });
+    paperDialog.addEventListener("close", function () { if (paperLast) paperLast.focus(); });
+  }
 
   /* ---------- Deploy: terminal types a deploy log ---------- */
   var term = document.getElementById("terminalBody");
