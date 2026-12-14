@@ -362,6 +362,7 @@
     var actions = "";
     if (p.links.demo) actions += '<a class="btn btn-solid" href="' + esc(p.links.demo) + '"' + linkAttrs(p.links.demo) + '><svg class="icon"><use href="#i-play"/></svg>' + (p.slug === "portfolio" ? "Back to home" : "Live demo") + "</a>";
     if (p.links.code) actions += '<a class="btn btn-outline" href="' + esc(p.links.code) + '" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg>View code</a>';
+    if ("speechSynthesis" in window) actions += '<button type="button" class="btn btn-outline listen-btn-panel" data-listen="panel" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z M15.2 9.4a3.6 3.6 0 0 1 0 5.2M17.6 7.2a6.8 6.8 0 0 1 0 9.6"/></svg>Listen</button>';
 
     var shots = (p.shots || []).length
       ? '<div class="pj-shots">' + p.shots.map(function (s) {

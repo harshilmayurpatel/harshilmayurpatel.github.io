@@ -626,7 +626,8 @@
     alert: '<svg viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
     spark: '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2z" fill="currentColor"/></svg>',
     help: '<svg viewBox="0 0 24 24"><path d="M9.2 9a2.9 2.9 0 1 1 4.2 2.6c-.9.5-1.4 1.1-1.4 2.1M12 17.2h.01" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
-    link: '<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    link: '<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    sound: '<svg viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/><path d="M15.2 9.4a3.6 3.6 0 0 1 0 5.2M17.6 7.2a6.8 6.8 0 0 1 0 9.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
   };
 
   var islandEl = document.getElementById("island");
@@ -699,6 +700,7 @@
       islandShowNext();
     }
   }
+  window.SiteNotify = notify; // used by sound.js and listen.js
   function islandSetSticky(msg) {
     islandSticky = msg;
     if (msg && !islandBusy) swapTo(msg);
@@ -767,6 +769,25 @@
 
   // Each command: patterns to match, a label for suggestions, and the action
   var COMMANDS = [
+    { re: /\b(read|listen)\b.*\b(about|him|harshil|bio|yourself)\b|read (it )?(to me|aloud|out loud)|\blisten\b/, say: "read about Harshil", strict: true,
+      when: function () { return !!(window.SiteListen && window.SiteListen.available) && !onProjectsPage; },
+      run: function () {
+        if (onProjectsPage && window.SiteListen) { window.SiteListen.read("panel"); return; }
+        goTo("ingest", "Reading about Harshil");
+        setTimeout(function () { if (window.SiteListen) window.SiteListen.read("about"); }, reduceMotion ? 0 : 700);
+      } },
+    { re: /\bread\b.*\b(this|project|case study|it)\b/, say: "read this project", strict: true,
+      when: function () { return onProjectsPage && !!document.querySelector(".pj-panel.open"); },
+      run: function () { if (window.SiteListen) window.SiteListen.read("panel"); } },
+    { re: /stop (reading|talking|it)|\bstop\b|be quiet|shut up/, say: "stop reading", strict: true,
+      when: function () { return !!(window.SiteListen && window.SiteListen.reading()); },
+      run: function () { if (window.SiteListen) window.SiteListen.stop(); notify({ icon: "sound", tone: "info", text: "Stopped reading" }); } },
+    { re: /\b(mute|sound off|turn off (the )?sound|no sound|quiet)\b/, say: "sound off",
+      when: function () { return !!(window.SiteSound && window.SiteSound.on()); },
+      run: function () { if (window.SiteSound) window.SiteSound.set(false); notify({ icon: "sound", tone: "info", text: "Sound off" }); } },
+    { re: /\b(unmute|sound on|turn on (the )?sound|sounds? back)\b/, say: "sound on",
+      when: function () { return !!(window.SiteSound && !window.SiteSound.on()); },
+      run: function () { if (window.SiteSound) window.SiteSound.set(true); notify({ icon: "sound", tone: "info", text: "Sound on" }); } },
     { re: /\b(dark|night|black)\b|go dark|lights? off/, say: "dark mode",
       when: function () { return !isDark(); },
       run: function () { if (!isDark()) themeBtn.click(); else notify({ icon: "moon", tone: "info", text: "Already in dark mode" }); } },
@@ -833,7 +854,7 @@
         '<span class="cmd-list"><span>dark / light mode</span><span>show projects</span>' +
         "<span>show skills</span><span>show experience</span><span>about Harshil</span>" +
         "<span>all projects</span><span>contact</span><span>download resume</span><span>copy email</span>" +
-        "<span>show research</span><span>search</span><span>open GitHub</span><span>surprise me</span></span>" +
+        "<span>show research</span><span>search</span><span>read about Harshil</span><span>sound on / off</span><span>open GitHub</span><span>surprise me</span></span>" +
         "<small>Speech is processed by your browser's speech service.</small>"
     }, { replace: true });
   }
@@ -990,6 +1011,7 @@
       if (askAI(transcript)) return true;
       if (openProject(said)) return true;
       for (var i = 0; i < COMMANDS.length; i++) {
+        if (COMMANDS[i].strict && !COMMANDS[i].when()) continue; // e.g. "stop" only while reading
         if (COMMANDS[i].re.test(said)) {
           haptic("success");
           COMMANDS[i].run();
@@ -1010,6 +1032,7 @@
       rec = null;
       setListening(false);
       haptic("toggle");
+      if (window.SiteSound) window.SiteSound.play("micOff");
       if (r) { try { r.abort(); } catch (e) {} }
     }
 
@@ -1027,6 +1050,9 @@
       var hint = suggestions()[0];
       setListening(true);
       haptic("toggle");
+      if (window.SiteSound) window.SiteSound.play("micOn");
+      // Reading aloud pauses while the mic listens, so the two don't overlap
+      if (window.SiteListen) window.SiteListen.pause();
       islandSetSticky({ icon: "mic", tone: "live", listening: true,
         html: "Listening<small>“" + hint + "”</small>" });
 
@@ -1138,6 +1164,7 @@
      pulse in sequence → mic hops → sparkle trail follows the cursor/finger */
   var surprising = false;
   function surprise(originEl) {
+    if (window.SiteSound) window.SiteSound.play("chime");
     if (surprising) return;
     surprising = true;
     setTimeout(function () { surprising = false; }, 3600);

@@ -247,7 +247,7 @@ window.PROJECTS = [
     title: "This portfolio",
     tagline: "A hand-built site that tells my career as a data pipeline, with an AI assistant, voice navigation, Ctrl+K search and live GitHub activity.",
     category: "web",
-    tags: ["HTML", "CSS", "JavaScript", "Web Speech API", "View Transitions", "GitHub API"],
+    tags: ["HTML", "CSS", "JavaScript", "Web Speech API", "Web Audio API", "View Transitions", "GitHub API"],
     badges: ["live"],
     preview: "pipeline",
     links: {
@@ -263,6 +263,8 @@ window.PROJECTS = [
         "Dark mode switches with a double-ripple View Transition from the toggle.",
         "Voice navigation with the Web Speech API, backed by the Ask my AI intent model for free-form sentences.",
         "A command palette (Ctrl+K) searches every section, project and paper, runs site actions, and sends anything else to Ask my AI.",
+        "Listen mode reads the About section and any case study aloud, highlighting each word as it's spoken (Web Speech API).",
+        "Quiet UI sounds made in the browser with the Web Audio API: on by default, one click to mute.",
         "A \"Shipping lately\" strip shows my latest GitHub commits live from the GitHub API, cached for 30 minutes.",
         "A research section previews my ICERI2025 paper in an in-page PDF reader.",
         "A Dynamic Island shows status, plus haptics on phones and a weather greeting in \"Surprise me\"."

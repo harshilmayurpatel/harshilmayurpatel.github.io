@@ -629,7 +629,7 @@
       },
       {
         title: "Voice control with an AI fallback",
-        text: "The mic uses the browser's Web Speech API for commands like “show projects”. Sentences it doesn't recognize go to the Ask my AI intent model, which picks the right action.",
+        text: "The mic uses the browser's Web Speech API for commands like “show projects”. Sentences it doesn't recognize go to the Ask my AI intent model, which picks the right action. The site can talk back too: Listen reads sections aloud, word by word.",
         pass: "",
         svg: svg("Sound waves from the mic become a command that scrolls the page",
           '<g class="w-pop"' + d(0.1) + '><circle class="w-at w-wave" cx="44" cy="70" r="22" style="--l:.3s"/><circle class="w-ac" cx="44" cy="70" r="20"/>' +

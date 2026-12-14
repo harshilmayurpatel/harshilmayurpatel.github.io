@@ -937,6 +937,7 @@ main{ padding-left: var(--rail-w); }
 /* ---------- Theme toggle ---------- */
 /* Minimal rounded tile. The tile itself never moves — only the icon morphs. */
 .theme-toggle,
+.sound-toggle,
 .surprise-btn{
   width: 38px; height: 38px;
   display: inline-flex; align-items: center; justify-content: center;
@@ -949,12 +950,14 @@ main{ padding-left: var(--rail-w); }
   transition: border-color .2s ease;
 }
 :root[data-theme="dark"] .theme-toggle,
+:root[data-theme="dark"] .sound-toggle,
 :root[data-theme="dark"] .surprise-btn{
   background: #1B1B1D;
   border-color: #2C2C30;
   color: #F7F7F8;
 }
 .theme-toggle:hover,
+.sound-toggle:hover,
 .surprise-btn:hover{ border-color: var(--accent); }
 
 /* Surprise tile: still tile, only the sparkles inside animate */
@@ -2058,4 +2061,79 @@ body.ai-open .ask-fab, body.ai-open .mic-wrap{ opacity: 0; pointer-events: none;
   .gh-item{ opacity: 1; transform: none; animation: none !important; }
   .gh-dot{ animation: none; }
   .cmdk[open]{ animation: none; }
+}
+
+/* =========================================================
+   Sound toggle (sound.js): the speaker's waves fade out and a
+   small x draws in when muted
+   ========================================================= */
+.sound-toggle[hidden]{ display: none; }
+.sound-toggle svg{ width: 19px; height: 19px; overflow: visible; }
+.sound-toggle .st-body{ fill: currentColor; }
+.sound-toggle .st-wave, .sound-toggle .st-x{ fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; transition: opacity .25s ease, transform .3s cubic-bezier(.3,1.4,.45,1); transform-box: fill-box; transform-origin: left center; }
+.sound-toggle .st-x{ opacity: 0; transform: scale(.4); transform-origin: center; }
+.sound-toggle.is-muted .st-wave{ opacity: 0; transform: scaleX(.3); }
+.sound-toggle.is-muted .st-x{ opacity: 1; transform: none; }
+.sound-toggle:not(.is-muted):hover .st-w2{ animation: stWave 1s ease-in-out infinite; }
+@keyframes stWave{ 50%{ opacity: .35; } }
+.sound-toggle:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* =========================================================
+   Listen mode (listen.js): button, word highlight, mini player
+   ========================================================= */
+.listen-btn{
+  display: inline-flex; align-items: center; gap: 7px; margin: 0 0 12px; padding: 6px 13px 6px 10px;
+  border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+  font: 600 12.5px/1 var(--font-mono); cursor: pointer; transition: border-color .2s, background .2s;
+}
+.listen-btn[hidden]{ display: none; }
+.listen-btn svg{ width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.listen-btn:hover{ border-color: var(--accent); background: var(--accent-tint); }
+.listen-btn.on, .listen-btn-panel.on{ background: var(--accent); border-color: var(--accent); color: #fff; }
+:root[data-theme="dark"] .listen-btn.on, :root[data-theme="dark"] .listen-btn-panel.on{ color: #0E1119; }
+.listen-btn:focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; }
+.about-grid{ align-items: start; }
+
+/* The sentence being read gets a soft tint, the spoken word a stronger one */
+.lw{ border-radius: 4px; transition: background-color .12s ease, color .12s ease, box-shadow .12s ease; }
+.lw.lw-sent{ background: var(--accent-tint); }
+.lw.lw-on{ background: var(--accent-light); color: #0E1119; box-shadow: 0 0 0 2px var(--accent-light); }
+
+.lp{
+  position: fixed; z-index: 96; left: 50%; bottom: max(20px, calc(env(safe-area-inset-bottom) + 12px));
+  display: flex; align-items: center; gap: 8px; padding: 7px 8px 7px 14px; max-width: calc(100vw - 150px);
+  border-radius: 16px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+  box-shadow: 0 14px 34px rgba(14,17,25,.2);
+  opacity: 0; transform: translate(-50%, 14px) scale(.96); transition: opacity .25s ease, transform .3s cubic-bezier(.3,1.3,.45,1);
+}
+.lp[hidden]{ display: none; }
+.lp.show{ opacity: 1; transform: translate(-50%, 0); }
+.lp-wave{ display: inline-flex; align-items: flex-end; gap: 2px; height: 16px; }
+.lp-wave i{ width: 3px; height: 100%; border-radius: 2px; background: var(--accent); transform-origin: bottom; animation: lpWave .9s ease-in-out infinite; }
+.lp-wave i:nth-child(2){ animation-delay: .15s; } .lp-wave i:nth-child(3){ animation-delay: .3s; } .lp-wave i:nth-child(4){ animation-delay: .45s; }
+@keyframes lpWave{ 0%,100%{ transform: scaleY(.35); } 50%{ transform: scaleY(1); } }
+.lp.paused .lp-wave i{ animation-play-state: paused; }
+.lp-label{ display: flex; flex-direction: column; min-width: 0; margin-right: 4px; line-height: 1.2; }
+.lp-label small{ font: 500 10px/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted-2); }
+.lp-title{ font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
+.lp-btn{
+  height: 32px; min-width: 32px; display: grid; place-items: center; padding: 0 8px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer;
+  font: 600 12px/1 var(--font-mono); transition: border-color .2s, background .2s;
+}
+.lp-btn:hover{ border-color: var(--accent); background: var(--accent-tint); }
+.lp-btn:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+.lp-btn svg{ width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.lp-ic-play{ display: none; fill: currentColor; stroke: none; }
+.lp.paused .lp-ic-pause{ display: none; }
+.lp.paused .lp-ic-play{ display: block; }
+@media (max-width: 640px){
+  .lp{ left: 16px; right: 80px; max-width: none; transform: translateY(14px) scale(.96); }
+  .lp.show{ transform: none; }
+  .lp-title{ max-width: 120px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .lp, .lp.show{ transition: none; }
+  .lp-wave i{ animation: none; transform: scaleY(.7); }
+  .lw{ transition: none; }
 }

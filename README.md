@@ -14,6 +14,8 @@ My personal site, built as a data pipeline you scroll through: **Ingest → Proc
 - **Command palette (Ctrl+K / Cmd+K):** search any section, project or paper, run actions like switching the theme or downloading the resume, or send a question straight to Ask my AI.
 - **Live from GitHub:** a "Shipping lately" strip shows my most recently updated repos and their latest commits, fetched from the public GitHub API and cached for 30 minutes.
 - **Research:** my ICERI2025 paper with an in-page PDF preview and download.
+- **Listen mode:** the About section and every case study can be read aloud, with each word highlighted as it is spoken (Web Speech API, no server).
+- **UI sounds:** soft clicks, a whoosh on the theme switch and a chime on "Surprise me", generated with the Web Audio API. On by default, quiet, and muted with one click.
 - **Light and dark themes** with a ripple transition. Every visit starts in light mode.
 - **Fast and accessible:** semantic HTML, keyboard support, visible focus styles and WebP images.
 
@@ -30,6 +32,8 @@ assets/
   js/askai.js              Ask my AI chat panel (streams from the API)
   js/palette.js            Command palette (Ctrl+K)
   js/ghlive.js             Live GitHub activity strip
+  js/sound.js              UI sounds (Web Audio) and the speaker toggle
+  js/listen.js             Listen mode: read aloud with word highlighting
   js/celebrate.js          The ✨ greeting card with local weather
   resume/                  Resume PDF
 .github/workflows/static.yml   Deploys to GitHub Pages on every push

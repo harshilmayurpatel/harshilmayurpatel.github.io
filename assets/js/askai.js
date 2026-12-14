@@ -195,6 +195,7 @@
       })();
     }).then(function () {
       if (!answer) throw new Error("empty");
+      if (window.SiteSound) window.SiteSound.play("ding");
       history.push({ role: "user", content: q }, { role: "assistant", content: answer.slice(0, 1500) });
     }).catch(function (err) {
       bot.classList.remove("is-typing");

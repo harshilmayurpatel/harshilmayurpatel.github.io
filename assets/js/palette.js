@@ -72,6 +72,12 @@
     else location.href = "mailto:" + EMAIL;
   });
   add("action", "Email me", EMAIL, "email mail contact message", function () { location.href = "mailto:" + EMAIL; });
+  if ("speechSynthesis" in window) add("action", onProjects ? "Listen to this project" : "Listen: read About aloud", "The site reads it to you", "listen read aloud speak audio voice tts", function () {
+    if (!window.SiteListen) return;
+    if (onProjects) { if (document.querySelector(".pj-panel.open")) window.SiteListen.read("panel"); }
+    else { goSection("ingest"); setTimeout(function () { window.SiteListen.read("about"); }, 700); }
+  });
+  add("action", "Sound on / off", "UI sounds", "sound mute unmute audio volume quiet", function () { if (window.SiteSound) window.SiteSound.set(!window.SiteSound.on()); });
   add("action", "Voice commands", "Talk to the site", "voice mic microphone speak talk", function () { click("micBtn"); });
   add("action", "Surprise me", "A little celebration", "surprise fun confetti weather celebrate", function () { click("surpriseBtn"); });
   if (!onProjects) add("action", "All projects page", "Case studies for every project", "all projects catalog case studies", function () { location.href = PROJ; });
@@ -170,6 +176,7 @@
     render();
     dlg.showModal();
     input.focus();
+    if (window.SiteSound) window.SiteSound.play("pop");
   }
   function close(keepFocusAway) {
     if (!dlg.open) return;
