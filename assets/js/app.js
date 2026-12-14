@@ -779,6 +779,12 @@
     { re: /\b(go )?home\b|main page|back to (the )?(home|main)/, say: "go home",
       when: function () { return onProjectsPage; },
       run: function () { if (onProjectsPage) leaveTo(HOME_URL, "Going home"); else goTo("top", "Back to top"); } },
+    { re: /research|paper|publication|iceri|journal/, say: "show research",
+      when: function () { return currentSection() !== "build"; },
+      run: function () { goTo("research", "Research paper"); } },
+    { re: /\bsearch\b|command palette|look ?up|find (something|a|the)/, say: "search",
+      when: function () { return !!window.CommandPalette; },
+      run: function () { if (window.CommandPalette) window.CommandPalette.open(); } },
     { re: /project|work|built|build|portfolio|show (me )?(your )?stuff/, say: "show projects",
       when: function () { return currentSection() !== "build"; },
       run: function () { goTo("build", "Showing projects"); } },
@@ -827,7 +833,7 @@
         '<span class="cmd-list"><span>dark / light mode</span><span>show projects</span>' +
         "<span>show skills</span><span>show experience</span><span>about Harshil</span>" +
         "<span>all projects</span><span>contact</span><span>download resume</span><span>copy email</span>" +
-        "<span>open GitHub</span><span>surprise me</span></span>" +
+        "<span>show research</span><span>search</span><span>open GitHub</span><span>surprise me</span></span>" +
         "<small>Speech is processed by your browser's speech service.</small>"
     }, { replace: true });
   }

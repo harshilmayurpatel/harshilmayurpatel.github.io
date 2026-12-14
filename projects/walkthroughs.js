@@ -611,7 +611,7 @@
 
   /* ======================= Portfolio ======================= */
   W["portfolio"] = {
-    intro: "What's going on behind this site, in four parts.",
+    intro: "What's going on behind this site, in six parts.",
     steps: [
       {
         title: "A career told as a data pipeline",
@@ -640,6 +640,36 @@
           '<rect class="w-at" x="218" y="26" width="84" height="22" rx="5"/>' +
           '<rect class="w-ac w-blink" x="218" y="56" width="84" height="30" rx="5" style="--l:1.4s"/>' +
           '<rect class="w-at" x="218" y="94" width="84" height="22" rx="5"/></g>')
+      },
+      {
+        title: "Search everything with Ctrl+K",
+        text: "A command palette finds any section, project or paper, runs actions like switching the theme or downloading my resume, and sends anything else straight to Ask my AI as a question.",
+        pass: "",
+        svg: svg("A search box opens, a query is typed, and the matching result is highlighted",
+          '<g class="w-pop"' + d(0.1) + '><rect class="w-sf" x="40" y="10" width="240" height="120" rx="12"/>' +
+          '<circle cx="60" cy="31" r="6" fill="none" stroke="var(--accent)" stroke-width="2"/><path d="M64.5 35.5 L69 40" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>' +
+          '<line x1="40" y1="48" x2="280" y2="48" stroke="var(--line-strong)"/></g>' +
+          '<text x="78" y="35" class="w-ti w-fade" style="--d:.45s">power bi</text>' +
+          '<rect class="w-ink w-blink" x="122" y="25" width="1.6" height="13" style="--d:.5s;--l:.6s"/>' +
+          '<g class="w-pop"' + dl(0.25, 1.5) + '><rect class="w-at w-pulse" x="238" y="22" width="32" height="16" rx="4" style="--l:1.6s"/>' + txt(254, 33, "Ctrl K", "w-ta", "middle", ' style="font-size:7.5px"') + "</g>" +
+          [["Power BI Readmission Dashboard", "w-at"], ["AI Readmission Risk Analyzer", ""], ["Ask my AI: \u201cpower bi\u201d", ""]].map(function (r, i) {
+            return '<g class="w-slide"' + d(0.8 + i * 0.18) + '>' + (r[1] ? '<rect class="w-at" x="48" y="' + (56 + i * 24) + '" width="224" height="20" rx="6"/>' : "") +
+              '<rect class="' + (i === 0 ? "w-ac" : "w-al") + '" x="56" y="' + (61 + i * 24) + '" width="10" height="10" rx="3"/>' + txt(74, 70 + i * 24, r[0], i === 0 ? "w-ti" : "", "", ' style="font-size:9px"') + "</g>";
+          }).join(""))
+      },
+      {
+        title: "Live from GitHub",
+        text: "A \u201cShipping lately\u201d strip pulls my most recently updated repos and their latest commits from the public GitHub API, so the page updates itself whenever I push code.",
+        pass: "",
+        svg: svg("Four repository cards fill in from GitHub, with a pulsing live dot",
+          '<g class="w-pop"' + d(0.1) + '><circle class="w-grn w-pulse" cx="16" cy="18" r="4" style="--l:.8s"/>' + txt(26, 21, "SHIPPING LATELY \u00b7 LIVE FROM GITHUB", "", "", ' style="font-size:8px;letter-spacing:.04em"') + "</g>" +
+          [["Portfolio site", "#E5C33A", "12 min ago"], ["Ask my AI", "#3572A5", "1 hour ago"], ["NBA Stats Scraper", "#3572A5", "2 days ago"], ["Readmission Risk", "#3572A5", "2 weeks ago"]].map(function (c, i) {
+            var x = 10 + (i % 2) * 154, y = 32 + Math.floor(i / 2) * 52;
+            return '<g class="w-slide"' + d(0.35 + i * 0.15) + '><rect class="w-sf" x="' + x + '" y="' + y + '" width="146" height="44" rx="8"/>' +
+              txt(x + 10, y + 15, c[0], "w-ti", "", ' style="font-size:9.5px;font-weight:600"') + lines(x + 10, y + 21, [110], 0, "w-ln") +
+              '<circle cx="' + (x + 13) + '" cy="' + (y + 35) + '" r="3" style="fill:' + c[1] + '"/>' + txt(x + 21, y + 38, c[2], "", "", ' style="font-size:8px"') + "</g>";
+          }).join("") +
+          '')
       },
       {
         title: "Light and dark with a ripple",
