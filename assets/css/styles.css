@@ -1982,3 +1982,80 @@ body.ai-open .ask-fab, body.ai-open .mic-wrap{ opacity: 0; pointer-events: none;
 
 /* Off-screen cards: freeze their looping animations (app.js toggles the class) */
 .project-card.is-offscreen *, .project-card.is-offscreen *::before, .project-card.is-offscreen *::after{ animation-play-state: paused !important; }
+
+/* =========================================================
+   Command palette (palette.js): header button + dialog
+   ========================================================= */
+.cmdk-btn{
+  height: 38px; display: inline-flex; align-items: center; gap: 8px; padding: 0 10px 0 11px;
+  border-radius: 11px; border: 1px solid var(--line-strong); background: #F7F7F8; color: #0B0B0B;
+  cursor: pointer; transition: border-color .2s ease;
+}
+:root[data-theme="dark"] .cmdk-btn{ background: #1B1B1D; border-color: #2C2C30; color: #F7F7F8; }
+.cmdk-btn:hover{ border-color: var(--accent); }
+.cmdk-btn:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+.cmdk-btn svg{ width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; transition: transform .25s cubic-bezier(.3,1.4,.45,1); }
+.cmdk-btn:hover svg{ transform: rotate(-8deg) scale(1.08); }
+.cmdk-key{ font: 500 11px/1 var(--font-mono); color: var(--muted); padding: 4px 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); }
+@media (max-width: 760px){ .cmdk-btn{ width: 38px; padding: 0; justify-content: center; } .cmdk-key{ display: none; } }
+
+.cmdk{
+  width: min(640px, 94vw); max-height: min(560px, 78vh); margin: 12vh auto auto; padding: 0;
+  border: 1px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--ink);
+  box-shadow: 0 30px 70px rgba(14,17,25,.3); overflow: hidden;
+}
+.cmdk[open]{ display: flex; flex-direction: column; animation: cmdkIn .26s cubic-bezier(.3,1.25,.45,1); }
+.cmdk::backdrop{ background: rgba(14,17,25,.42); backdrop-filter: blur(3px); }
+@keyframes cmdkIn{ from{ opacity: 0; transform: translateY(-10px) scale(.98); } }
+.cmdk-head{ display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.cmdk-glass{ width: 20px; height: 20px; flex: none; fill: none; stroke: var(--accent); stroke-width: 2.1; stroke-linecap: round; }
+.cmdk-input{ flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: 400 16px/1.4 var(--font-body); }
+.cmdk-input::placeholder{ color: var(--muted-2); }
+.cmdk kbd{ font: 500 10.5px/1 var(--font-mono); color: var(--muted); padding: 3px 6px; border-radius: 5px; border: 1px solid var(--line); background: var(--bg); }
+.cmdk-list{ list-style: none; margin: 0; padding: 6px; overflow-y: auto; overscroll-behavior: contain; flex: 1; }
+.cmdk-group{ padding: 10px 12px 4px; font: 500 10.5px/1 var(--font-mono); letter-spacing: .07em; text-transform: uppercase; color: var(--muted-2); }
+.cmdk-item{ display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 11px; cursor: pointer; }
+.cmdk-item[aria-selected="true"]{ background: var(--accent-tint); }
+.cmdk-ic{ width: 30px; height: 30px; flex: none; padding: 6px; border-radius: 9px; background: var(--bg); border: 1px solid var(--line);
+  fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cmdk-item[aria-selected="true"] .cmdk-ic{ stroke: var(--accent); border-color: var(--accent-light); background: var(--surface); }
+.cmdk-ic-ai{ stroke: var(--accent); }
+.cmdk-text{ flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.cmdk-title{ font-weight: 600; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cmdk-sub{ font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cmdk-kind{ flex: none; font: 500 10.5px/1 var(--font-mono); color: var(--muted-2); }
+.cmdk-empty{ padding: 22px 14px; color: var(--muted); font-size: 14px; text-align: center; }
+.cmdk-foot{ display: flex; align-items: center; gap: 14px; padding: 9px 16px; border-top: 1px solid var(--line); font: 500 11px/1 var(--font-mono); color: var(--muted-2); }
+.cmdk-foot span{ display: inline-flex; align-items: center; gap: 4px; }
+.cmdk-toast{ margin-left: auto; color: var(--accent); }
+@media (max-width: 760px){ .cmdk{ margin-top: 8vh; } .cmdk-foot{ display: none; } .cmdk-kind{ display: none; } }
+
+/* =========================================================
+   "Shipping lately": live GitHub activity (ghlive.js)
+   Items rise in one by one; the "live" dot keeps pulsing.
+   ========================================================= */
+.gh-label{ display: flex; align-items: center; gap: 8px; }
+.gh-dot{ width: 7px; height: 7px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 0 0 rgba(34,197,94,.5); animation: ghPulse 2s ease-out infinite; }
+@keyframes ghPulse{ 0%{ box-shadow: 0 0 0 0 rgba(34,197,94,.5); } 70%,100%{ box-shadow: 0 0 0 7px rgba(34,197,94,0); } }
+.gh-list{ list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (max-width: 640px){ .gh-list{ grid-template-columns: 1fr; } }
+.gh-item{
+  display: flex; flex-direction: column; gap: 5px; min-width: 0; padding: 14px 16px;
+  border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface);
+  opacity: 0; transform: translateY(8px); transition: border-color .2s;
+}
+.gh-live.in .gh-item{ animation: ghRise .45s cubic-bezier(.3,1.2,.45,1) forwards; animation-delay: calc(var(--i) * 90ms); }
+@keyframes ghRise{ to{ opacity: 1; transform: none; } }
+.gh-item:hover{ border-color: var(--line-strong); }
+.gh-repo{ font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--ink); }
+.gh-repo:hover{ color: var(--accent); }
+.gh-msg{ font-size: 13.5px; line-height: 1.5; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.gh-msg:hover{ color: var(--ink); }
+.gh-meta{ display: flex; align-items: center; gap: 12px; margin-top: 2px; font: 500 11px/1 var(--font-mono); color: var(--muted-2); }
+.gh-lang{ display: inline-flex; align-items: center; gap: 5px; }
+.gh-lang i{ width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+@media (prefers-reduced-motion: reduce){
+  .gh-item{ opacity: 1; transform: none; animation: none !important; }
+  .gh-dot{ animation: none; }
+  .cmdk[open]{ animation: none; }
+}

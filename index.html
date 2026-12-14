@@ -80,6 +80,10 @@
     <span></span><span></span><span></span>
   </button>
   <div class="topbar-actions">
+    <button class="cmdk-btn" type="button" data-cmdk aria-label="Search the site">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <span class="cmdk-key" aria-hidden="true">Ctrl K</span>
+    </button>
     <button class="surprise-btn" id="surpriseBtn" type="button" aria-label="Surprise me">
       <svg class="sp-icon" viewBox="0 0 24 24" aria-hidden="true">
         <path class="sp-big" d="M10 3.2l1.7 4.9 4.9 1.7-4.9 1.7L10 16.4l-1.7-4.9L3.4 9.8l4.9-1.7z" fill="currentColor"/>
@@ -514,6 +518,11 @@
         <iframe class="paper-frame" id="paperFrame" title="Paper preview" loading="lazy"></iframe>
       </dialog>
 
+      <div class="gh-live" id="ghLive" hidden>
+        <p class="also-built-label gh-label"><span class="gh-dot" aria-hidden="true"></span>Shipping lately &middot; live from GitHub</p>
+        <ul class="gh-list" id="ghList"></ul>
+      </div>
+
       <div class="see-all-wrap">
         <a class="see-all" href="projects/">
           <span>See all projects</span><span class="see-all-n">9</span><span class="see-all-arrow" aria-hidden="true">→</span>
@@ -660,5 +669,8 @@
 <!-- data-api: the deployed Ask my AI URL (Render); the chat stays hidden until it's set -->
 <script src="assets/js/askai.js" data-api="https://ask-my-ai.onrender.com"></script>
 <script src="assets/js/app.js"></script>
+<script src="projects/data.js"></script>
+<script src="assets/js/palette.js"></script>
+<script src="assets/js/ghlive.js"></script>
 </body>
 </html>

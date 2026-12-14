@@ -11,6 +11,9 @@ My personal site, built as a data pipeline you scroll through: **Ingest → Proc
 - **Voice control:** the mic button understands commands like "dark mode", "show projects" or "open Sokoban". Sentences it doesn't recognize are sent to the AI, which maps them to a site action.
 - **All projects page** ([/projects](https://harshilmayurpatel.github.io/projects/)): search, filters and a case study for each project, with deep links like `#sokoban`.
 - **Animated previews:** each project plays a short intro animation, keeps one element looping, and replays on hover. Loops pause when off-screen and respect "reduce motion".
+- **Command palette (Ctrl+K / Cmd+K):** search any section, project or paper, run actions like switching the theme or downloading the resume, or send a question straight to Ask my AI.
+- **Live from GitHub:** a "Shipping lately" strip shows my most recently updated repos and their latest commits, fetched from the public GitHub API and cached for 30 minutes.
+- **Research:** my ICERI2025 paper with an in-page PDF preview and download.
 - **Light and dark themes** with a ripple transition. Every visit starts in light mode.
 - **Fast and accessible:** semantic HTML, keyboard support, visible focus styles and WebP images.
 
@@ -25,6 +28,8 @@ assets/
   css/styles.css           Site styles, themes and animations
   js/app.js                Navigation, theme, scroll rail and voice commands
   js/askai.js              Ask my AI chat panel (streams from the API)
+  js/palette.js            Command palette (Ctrl+K)
+  js/ghlive.js             Live GitHub activity strip
   js/celebrate.js          The ✨ greeting card with local weather
   resume/                  Resume PDF
 .github/workflows/static.yml   Deploys to GitHub Pages on every push
